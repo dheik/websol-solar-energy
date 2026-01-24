@@ -1,4 +1,4 @@
-import { ArrowRight, Zap, TrendingDown, Shield } from "lucide-react";
+import { ArrowRight, Zap, TrendingDown, Shield, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-solar.jpg";
 
@@ -36,22 +36,22 @@ const Hero = () => {
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-5 py-2 mb-8 animate-fade-in">
             <Zap className="w-4 h-4 text-accent" />
             <span className="text-white/90 text-sm font-medium">
-              Energia limpa e econômica para o interior paulista
+              Transforme despesa em investimento energético
             </span>
           </div>
 
           {/* Main Heading */}
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 animate-slide-up">
-            Energia Solar Inteligente para{" "}
-            <span className="text-accent">Araraquara</span> e Todo o Estado de{" "}
-            <span className="text-primary">SP</span>
+            Energia Solar{" "}
+            <span className="text-accent">Limpa</span> e {" "}
+            <span className="text-primary">Renovável</span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10 animate-slide-up" style={{ animationDelay: "0.1s" }}>
             Reduza sua conta de luz em até{" "}
             <span className="font-bold text-accent">95%</span> com a tecnologia
-            da Websol. Atendimento especializado no interior paulista.
+            da Websol. Atendimento especializado para todo o Brasil.
           </p>
 
           {/* CTA Buttons */}
@@ -80,14 +80,14 @@ const Hero = () => {
               <div className="flex items-center justify-center gap-2 mb-2">
                 <TrendingDown className="w-6 h-6 text-primary" />
               </div>
-              <div className="text-3xl font-bold text-white mb-1">95%</div>
+              <div className="text-3xl font-bold text-white mb-1">Até 95%</div>
               <div className="text-white/70 text-sm">Economia na conta de luz</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <Zap className="w-6 h-6 text-accent" />
               </div>
-              <div className="text-3xl font-bold text-white mb-1">800+</div>
+              <div className="text-3xl font-bold text-white mb-1">200+</div>
               <div className="text-white/70 text-sm">Projetos instalados</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
@@ -102,10 +102,8 @@ const Hero = () => {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 rounded-full border-2 border-white/50 flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-white/80 rounded-full animate-pulse" />
-        </div>
+      <div className="absolute bottom-4 w-full flex justify-center animate-bounce">
+        <ChevronDown className="w-10 h-10 text-white/40 hover:text-white/60 transition-colors cursor-pointer" onClick={() => document.querySelector("#simulador")?.scrollIntoView({ behavior: "smooth" })} />
       </div>
     </section>
   );

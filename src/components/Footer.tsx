@@ -1,4 +1,5 @@
-import { Sun, Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin, User } from "lucide-react";
+import logoWebsol from "@/assets/logo-websol.png";
 
 const Footer = () => {
   const scrollToSection = (href: string) => {
@@ -14,31 +15,30 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Logo & Description */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <Sun className="w-8 h-8 text-accent" />
-              <span className="text-2xl font-bold text-white">
-                Web<span className="text-primary">sol</span>
-              </span>
+            <div className="mb-4">
+              <img
+                src={logoWebsol}
+                alt="Websol"
+                className="h-20 w-auto object-contain brightness-0 invert"
+              />
             </div>
             <p className="text-white/70 mb-6 leading-relaxed">
-              Transformando a energia do sol em economia para você. 
+              Transformando a energia do sol em economia para você.
               Soluções completas em energia solar para residências e empresas.
             </p>
             <div className="flex items-center gap-4">
               <a
-                href="#"
+                href="https://www.instagram.com/paulogarcia26588/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary transition-colors"
               >
                 <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary transition-colors"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
+                href="https://www.linkedin.com/in/paulo-garcia-b7b1b73a/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary transition-colors"
               >
                 <Linkedin className="w-5 h-5" />
@@ -89,16 +89,20 @@ const Footer = () => {
             <h4 className="text-white font-bold text-lg mb-6">Contato</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-white/70">
-                <MapPin className="w-5 h-5 text-primary mt-0.5" />
-                <span>Araraquara - SP<br />Interior Paulista</span>
+                <MapPin className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                <span>Av. João Baptista Raia, 366 - Araraquara - SP</span>
               </li>
               <li className="flex items-center gap-3 text-white/70">
                 <Phone className="w-5 h-5 text-primary" />
-                <span>(16) 99999-9999</span>
+                <span>(16) 99101-6887</span>
               </li>
               <li className="flex items-center gap-3 text-white/70">
                 <Mail className="w-5 h-5 text-primary" />
                 <span>contato@websol.com.br</span>
+              </li>
+              <li className="flex items-center gap-3 text-white/70">
+                <User className="w-5 h-5 text-primary" />
+                <span>Paulo Campos Garcia</span>
               </li>
             </ul>
           </div>
@@ -108,7 +112,7 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/50 text-sm text-center md:text-left">
-              © 2026 Websol Energia Solar. Todos os direitos reservados.
+              © {new Date().getFullYear()} Websol Energia Solar. Todos os direitos reservados.
             </p>
             <div className="flex items-center gap-2 text-white/50 text-sm">
               <span>Instaladores Certificados</span>

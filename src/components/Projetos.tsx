@@ -6,7 +6,14 @@ import projetoBelinelli from "@/assets/projeto-belinelli.jpg";
 import projetoClinica from "@/assets/projeto-clinica.jpeg";
 import projetoUfefa from "@/assets/projeto-ufefa.jpg";
 import projetoPanificadora from "@/assets/projeto-panificadora.jpg";
-import projetoAcougue from "@/assets/projeto-acougue.jpg";
+import projetoAcougue from "@/assets/projeto-acougue.webp";
+import projetoBarraBonita from "@/assets/projeto-barra-bonita.jpg";
+import projetoResidencialTipuanas from "@/assets/projeto-residencial-aqa.jpeg";
+import projetoPqAtlanta from "@/assets/projeto-residencial-pq-atlanta.jpeg";
+import projetoComercialLoterica from "@/assets/projeto-loterica-americo.jpeg";
+import projetoComercialIndustria from "@/assets/projeto-industria-americo.jpeg";
+import projetoAquarelaComercial from "@/assets/projeto-aquarela-araraquara.jpeg";
+import projetoPaoDeQueijo from "@/assets/projeto-paodequeijo-americo.jpeg";
 
 const projetos = [
   {
@@ -14,35 +21,85 @@ const projetos = [
     title: "Supermercado Belinelli",
     location: "Américo Brasiliense",
     type: "Comercial",
-    power: "45 kWp",
+    power: "143,64 kWp",
   },
   {
     image: projetoClinica,
     title: "Clínica Margonar",
     location: "Araraquara",
     type: "Comercial",
-    power: "25 kWp",
+    power: "7,98 kWp",
   },
   {
     image: projetoUfefa,
-    title: "UFEFA",
+    title: "UDEFA",
     location: "Araraquara",
     type: "Institucional",
-    power: "18 kWp",
+    power: "25,2 kWp",
   },
   {
     image: projetoPanificadora,
     title: "Panificadora Vitória",
     location: "Américo Brasiliense",
     type: "Comercial",
-    power: "32 kWp",
+    power: "66 kWp",
   },
   {
     image: projetoAcougue,
     title: "Açougue do Marquinho",
     location: "Américo Brasiliense",
     type: "Comercial",
-    power: "22 kWp",
+    power: "23,76 kWp",
+  },
+  {
+    image: projetoBarraBonita,
+    title: "Residência",
+    location: "Barra Bonita",
+    type: "Residencial",
+    power: "2,34 kWp",
+  },
+
+  {
+    image: projetoResidencialTipuanas,
+    title: "Residêncial Tipuanas",
+    location: "Araraquara",
+    type: "Residencial",
+    power: "6,20 kWp",
+  },
+  {
+    image: projetoPqAtlanta,
+    title: "Residêncial Pq Atlanta",
+    location: "Araraquara",
+    type: "Residencial",
+    power: "3,72 kWp",
+  },
+  {
+    image: projetoComercialLoterica,
+    title: "Lotérica",
+    location: "Américo Brasiliense",
+    type: "Comercial",
+    power: "5,58 kWp",
+  },
+  {
+    image: projetoComercialIndustria,
+    title: "Indústria",
+    location: "Américo Brasiliense",
+    type: "Comercial",
+    power: "27,72 kWp",
+  },
+  {
+    image: projetoAquarelaComercial,
+    title: "Aquarela",
+    location: "Araraquara",
+    type: "Comercial",
+    power: "39,90 kWp",
+  },
+  {
+    image: projetoPaoDeQueijo,
+    title: "Pão de Queijo",
+    location: "Américo Brasiliense",
+    type: "Comercial",
+    power: "39,24 kWp",
   },
 ];
 
@@ -78,7 +135,7 @@ const Projetos = () => {
             Projetos <span className="text-primary">Realizados</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Conheça alguns dos projetos que a Websol já realizou na região de 
+            Conheça alguns dos projetos que a Websol já realizou na região de
             Araraquara e interior paulista.
           </p>
         </div>
@@ -141,39 +198,52 @@ const Projetos = () => {
         </div>
 
         {/* Mobile View */}
-        <div className="md:hidden space-y-6">
-          {projetos.slice(0, 3).map((projeto) => (
-            <div
-              key={projeto.title}
-              className="relative rounded-2xl overflow-hidden shadow-lg"
-            >
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={projeto.image}
-                  alt={projeto.title}
-                  className="w-full h-full object-cover"
-                />
+        <div className="md:hidden">
+          <div className="relative rounded-2xl overflow-hidden shadow-lg">
+            <div className="aspect-[4/3] overflow-hidden">
+              <img
+                src={projetos[currentIndex].image}
+                alt={projetos[currentIndex].title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-deep-blue/90 via-deep-blue/20 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-5">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="bg-accent/90 text-accent-foreground text-xs font-semibold px-3 py-1 rounded-full">
+                  {projetos[currentIndex].type}
+                </span>
+                <span className="bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
+                  {projetos[currentIndex].power}
+                </span>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-blue/90 via-deep-blue/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-accent/90 text-accent-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                    {projeto.type}
-                  </span>
-                  <span className="bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                    {projeto.power}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-1">
-                  {projeto.title}
-                </h3>
-                <div className="flex items-center gap-1 text-white/80 text-sm">
-                  <MapPin className="w-4 h-4" />
-                  {projeto.location}
-                </div>
+              <h3 className="text-lg font-bold text-white mb-1">
+                {projetos[currentIndex].title}
+              </h3>
+              <div className="flex items-center gap-1 text-white/80 text-sm">
+                <MapPin className="w-4 h-4" />
+                {projetos[currentIndex].location}
               </div>
             </div>
-          ))}
+          </div>
+
+          <div className="flex items-center justify-between mt-6 px-4">
+            <button
+              onClick={prevSlide}
+              className="w-12 h-12 bg-white shadow-md rounded-full flex items-center justify-center text-deep-blue hover:bg-primary hover:text-white transition-colors active:scale-95"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <span className="text-sm font-medium text-muted-foreground bg-accent/10 px-4 py-1 rounded-full">
+              {currentIndex + 1} / {projetos.length}
+            </span>
+            <button
+              onClick={nextSlide}
+              className="w-12 h-12 bg-white shadow-md rounded-full flex items-center justify-center text-deep-blue hover:bg-primary hover:text-white transition-colors active:scale-95"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
         </div>
 
         {/* CTA */}

@@ -1,18 +1,29 @@
 import { MapPin, CheckCircle2 } from "lucide-react";
 
 const cidades = [
-  { name: "Araraquara", highlight: true },
-  { name: "São Carlos", highlight: true },
-  { name: "Matão", highlight: true },
+  // Highlighted cities (requested by user)
   { name: "Américo Brasiliense", highlight: true },
-  { name: "Santa Lúcia", highlight: false },
+  { name: "Araçoiaba da Serra", highlight: true },
+  { name: "Araraquara", highlight: true },
+  { name: "Barra Bonita", highlight: true },
+  { name: "Bofete", highlight: true },
+  { name: "Guariba", highlight: true },
+  { name: "Matão", highlight: true },
+  { name: "Mineiros do Tietê", highlight: true },
+  { name: "Mirassol", highlight: true },
+  { name: "Santa Lúcia", highlight: true },
+  { name: "São Carlos", highlight: true },
+  { name: "São José do Rio Preto", highlight: true },
+  { name: "Sorocaba", highlight: true },
+  { name: "Taquaritinga", highlight: true },
+  { name: "Votorantim", highlight: true },
+
+  // Nearby cities (standard)
+  { name: "Ibaté", highlight: false },
   { name: "Rincão", highlight: false },
   { name: "Gavião Peixoto", highlight: false },
   { name: "Motuca", highlight: false },
-  { name: "Ibaté", highlight: false },
-  { name: "Ribeirão Preto", highlight: true },
-  { name: "Campinas", highlight: false },
-  { name: "Piracicaba", highlight: false },
+  { name: "Ribeirão Preto", highlight: false },
 ];
 
 const AreasAtendimento = () => {
@@ -32,8 +43,8 @@ const AreasAtendimento = () => {
             Áreas de <span className="text-primary">Atendimento</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Atendemos Araraquara, região central do Estado de São Paulo e expandimos 
-            para todo o território paulista.
+            Atendemos Araraquara, região central do Estado de São Paulo e expandimos
+            para todo o território nacional.
           </p>
         </div>
 
@@ -46,7 +57,7 @@ const AreasAtendimento = () => {
                 <svg className="w-full h-full" viewBox="0 0 400 400">
                   <defs>
                     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-deep-blue"/>
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-deep-blue" />
                     </pattern>
                   </defs>
                   <rect width="100%" height="100%" fill="url(#grid)" />
@@ -57,13 +68,13 @@ const AreasAtendimento = () => {
               <div className="absolute inset-8 flex items-center justify-center">
                 {/* Outer ring - State coverage */}
                 <div className="absolute w-full h-full rounded-full border-2 border-dashed border-primary/30" />
-                
+
                 {/* Middle ring - Regional */}
                 <div className="absolute w-3/4 h-3/4 rounded-full border-2 border-primary/50 bg-primary/5" />
-                
+
                 {/* Inner ring - Core cities */}
                 <div className="absolute w-1/2 h-1/2 rounded-full border-2 border-accent bg-accent/10" />
-                
+
                 {/* Center - Araraquara */}
                 <div className="absolute w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-accent">
                   <div className="text-center">
@@ -106,11 +117,10 @@ const AreasAtendimento = () => {
               {cidades.map((cidade) => (
                 <div
                   key={cidade.name}
-                  className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${
-                    cidade.highlight
-                      ? "bg-primary/10 text-primary font-semibold"
-                      : "bg-card text-muted-foreground"
-                  }`}
+                  className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${cidade.highlight
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "bg-card text-muted-foreground"
+                    }`}
                 >
                   <CheckCircle2 className={`w-5 h-5 ${cidade.highlight ? "text-primary" : "text-muted-foreground/50"}`} />
                   <span>{cidade.name}</span>
@@ -118,7 +128,7 @@ const AreasAtendimento = () => {
               ))}
             </div>
             <p className="text-muted-foreground text-sm mt-6">
-              E mais de 100 cidades no interior paulista! Entre em contato para verificar 
+              E mais de 100 cidades no interior paulista! Entre em contato para verificar
               disponibilidade na sua região.
             </p>
           </div>

@@ -9,14 +9,14 @@ const diferenciais = [
   },
   {
     icon: Globe,
-    title: "Cobertura Estadual",
-    description: "Capacidade técnica para projetos em todo o Estado de São Paulo.",
+    title: "Cobertura Nacional",
+    description: "Capacidade técnica para projetos em todo o Brasil.",
     color: "accent",
   },
   {
     icon: Cpu,
     title: "Tecnologia de Ponta",
-    description: "Equipamentos homologados pelo INMETRO e inversor de alta performance.",
+    description: "Equipamentos homologados pelo INMETRO e microinversor de alta performance.",
     color: "primary",
   },
   {
