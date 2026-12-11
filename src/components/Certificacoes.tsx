@@ -1,66 +1,69 @@
-import { Award, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import certEcori from "@/assets/cert-ecori.png";
 import certTotum from "@/assets/cert-totum.png";
 
 const Certificacoes = () => {
   return (
-    <section className="py-20 bg-deep-blue relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
-
-      <div className="container mx-auto px-4 relative z-10">
+    <section className="py-20 bg-deep-blue">
+      <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold text-sm px-4 py-2 rounded-full mb-4">
-            <Award className="w-4 h-4" />
-            Credenciamento
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Certificações e <span className="text-accent">Credenciamentos</span>
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">
+            Credenciamento Técnico
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
+            Certificações e homologações
           </h2>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">
-            Nossa equipe possui certificações reconhecidas nacionalmente, 
-            garantindo qualidade e segurança em todos os projetos.
+          <p className="text-white/75 text-base md:text-lg leading-relaxed">
+            Nossa equipe possui certificações reconhecidas nacionalmente,
+            garantindo conformidade normativa e segurança em cada instalação.
           </p>
         </div>
 
         {/* Certificates Grid */}
-        <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Ecori Certificate */}
-          <div className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300">
-            <img
-              src={certEcori}
-              alt="Certificado Profissional Ecori"
-              className="h-32 md:h-40 w-auto object-contain mx-auto group-hover:scale-105 transition-transform duration-300"
-            />
-            <p className="text-white/80 text-center mt-4 text-sm font-medium">
+          <div className="bg-white/5 border border-white/15 rounded-xl p-7 flex flex-col items-center justify-center text-center">
+            <div className="h-28 flex items-center justify-center w-full mb-4">
+              <img
+                src={certEcori}
+                alt="Certificado Profissional Ecori"
+                loading="lazy"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p className="text-white font-semibold text-sm">
               Profissional Certificado Ecori
             </p>
           </div>
 
           {/* Totum Certificate */}
-          <div className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300">
-            <img
-              src={certTotum}
-              alt="Certificado Instituto Totum"
-              className="h-32 md:h-40 w-auto object-contain mx-auto group-hover:scale-105 transition-transform duration-300"
-            />
-            <p className="text-white/80 text-center mt-4 text-sm font-medium">
+          <div className="bg-white/5 border border-white/15 rounded-xl p-7 flex flex-col items-center justify-center text-center">
+            <div className="h-28 flex items-center justify-center w-full mb-4">
+              <img
+                src={certTotum}
+                alt="Certificado Instituto Totum"
+                loading="lazy"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p className="text-white font-semibold text-sm">
               Instituto Totum Certificado
             </p>
           </div>
 
-          {/* Additional badge */}
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-            <div className="w-32 h-32 md:w-40 md:h-40 flex items-center justify-center">
-              <div className="text-center">
-                <ShieldCheck className="w-16 h-16 text-primary mx-auto mb-2" />
-                <span className="text-white font-bold text-lg">INMETRO</span>
-                <p className="text-white/60 text-xs mt-1">Equipamentos Homologados</p>
-              </div>
+          {/* INMETRO */}
+          <div className="bg-white/5 border border-white/15 rounded-xl p-7 flex flex-col items-center justify-center text-center">
+            <div className="h-28 flex flex-col items-center justify-center w-full mb-4">
+              <ShieldCheck className="w-12 h-12 text-primary mb-2" />
+              <span className="text-white font-bold text-xl tracking-wide">
+                INMETRO
+              </span>
+              <span className="text-white/60 text-xs mt-1">
+                Equipamentos Homologados
+              </span>
             </div>
-            <p className="text-white/80 text-center mt-4 text-sm font-medium">
+            <p className="text-white font-semibold text-sm">
               Homologação INMETRO
             </p>
           </div>

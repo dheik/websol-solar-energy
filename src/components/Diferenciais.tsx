@@ -2,89 +2,90 @@ import { MapPin, Globe, Cpu, Smartphone, Award, Clock } from "lucide-react";
 
 const diferenciais = [
   {
+    number: "01",
     icon: MapPin,
     title: "Atendimento Regional",
-    description: "Foco em Araraquara e cidades vizinhas com suporte rápido e atendimento personalizado.",
-    color: "primary",
+    description:
+      "Base em Araraquara e atuação próxima nas cidades vizinhas, com suporte ágil e acompanhamento presencial.",
   },
   {
+    number: "02",
     icon: Globe,
     title: "Cobertura Nacional",
-    description: "Capacidade técnica para projetos em todo o Brasil.",
-    color: "accent",
+    description:
+      "Estrutura técnica e engenharia capacitada para executar projetos fotovoltaicos em todo o Brasil.",
   },
   {
+    number: "03",
     icon: Cpu,
-    title: "Tecnologia de Ponta",
-    description: "Equipamentos homologados pelo INMETRO e microinversor de alta performance.",
-    color: "primary",
+    title: "Tecnologia Homologada",
+    description:
+      "Equipamentos certificados pelo INMETRO e microinversores de alta eficiência e confiabilidade.",
   },
   {
+    number: "04",
     icon: Smartphone,
-    title: "Monitoramento via App",
-    description: "Acompanhe sua geração de energia em tempo real pelo celular.",
-    color: "accent",
+    title: "Monitoramento em Tempo Real",
+    description:
+      "Acompanhe a geração e o desempenho do seu sistema diretamente pelo aplicativo no celular.",
   },
   {
+    number: "05",
     icon: Award,
     title: "Instaladores Certificados",
-    description: "Equipe técnica com certificações reconhecidas nacionalmente.",
-    color: "primary",
+    description:
+      "Equipe técnica credenciada por instituições reconhecidas nacionalmente no setor solar.",
   },
   {
+    number: "06",
     icon: Clock,
-    title: "Instalação Rápida",
-    description: "Projetos executados em até 30 dias após a aprovação.",
-    color: "accent",
+    title: "Entrega em Até 30 Dias",
+    description:
+      "Processo estruturado do projeto à homologação, com instalação rápida após aprovação.",
   },
 ];
 
 const Diferenciais = () => {
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl" />
-
-      <div className="container mx-auto px-4 relative z-10">
+    <section
+      id="diferenciais"
+      className="py-20 md:py-24 bg-muted/50 border-t border-border"
+    >
+      <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block bg-primary/10 text-primary font-semibold text-sm px-4 py-2 rounded-full mb-4">
-            Por que escolher a Websol?
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-deep-blue mb-4">
-            Nossos Diferenciais
+        <div className="max-w-2xl mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-3">
+            Por que escolher a Websol
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-deep-blue tracking-tight mb-4">
+            Engenharia séria do projeto ao pós-venda
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Combinamos experiência regional com tecnologia de ponta para entregar 
-            a melhor solução em energia solar.
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            Combinamos experiência regional com tecnologia homologada para
+            entregar segurança, previsibilidade e retorno financeiro real.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {diferenciais.map((item, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {diferenciais.map((item) => (
             <div
               key={item.title}
-              className="group bg-card rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 border border-border hover:border-primary/30 hover:-translate-y-1"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="group bg-card rounded-xl p-7 border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200"
             >
-              {/* Icon */}
-              <div
-                className={`inline-flex items-center justify-center w-14 h-14 rounded-xl mb-6 transition-transform duration-300 group-hover:scale-110 ${
-                  item.color === "primary"
-                    ? "bg-primary/10 text-primary"
-                    : "bg-accent/10 text-accent"
-                }`}
-              >
-                <item.icon className="w-7 h-7" />
+              <div className="flex items-center justify-between mb-6">
+                <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-primary/10 text-primary">
+                  <item.icon className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-semibold tracking-widest text-muted-foreground/60">
+                  {item.number}
+                </span>
               </div>
 
-              {/* Content */}
-              <h3 className="text-xl font-bold text-deep-blue mb-3">
+              <h3 className="text-lg font-bold text-deep-blue mb-2">
                 {item.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {item.description}
               </p>
             </div>
